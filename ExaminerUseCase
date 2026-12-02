@@ -1,0 +1,84 @@
+
+@startuml
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam usecase {
+    BackgroundColor #EAF3F8
+    BorderColor #287A9B
+}
+
+title Examiner Use Case Diagram
+
+actor Examiner
+actor Doctor
+actor TA
+
+Doctor --|> Examiner
+TA --|> Examiner
+
+rectangle "Practical Exams Organizer" {
+
+    package "Authentication" {
+        usecase "Login" as UC1
+    }
+
+    package "Exam Queue Management" {
+
+        usecase "View Assigned Exams" as UC2
+
+        usecase "Manage Exam Queue" as UC3
+
+        usecase "Call Next Student / Team" as UC4
+
+        usecase "Confirm Team Readiness" as UC5
+
+        usecase "Approve / Reject Early Entry" as UC6
+    }
+
+    package "Live Exam Operations" {
+
+        usecase "Start Exam" as UC7
+
+        usecase "Finish Exam" as UC8
+
+        usecase "Validate Examiner Permission" as UC9
+
+        usecase "Record Attendance" as UC10
+    }
+
+    package "Grades Management" {
+
+        usecase "Save Grades" as UC11
+    }
+
+    package "Notifications" {
+
+        usecase "View Notifications" as UC12
+    }
+}
+
+' Examiner Relationships
+
+Examiner --> UC1
+Examiner --> UC2
+Examiner --> UC3
+Examiner --> UC4
+Examiner --> UC5
+Examiner --> UC6
+Examiner --> UC7
+Examiner --> UC8
+Examiner --> UC10
+Examiner --> UC11
+Examiner --> UC12
+
+' Include Relationships
+
+UC7 ..> UC9 : <<include>>
+UC8 ..> UC9 : <<include>>
+
+@enduml
