@@ -1,0 +1,57 @@
+
+@startuml
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor Student
+actor "Team Leader" as Leader
+
+Leader --|> Student
+
+rectangle "Team Management System" {
+
+    usecase "Create Team" as UC1
+
+    usecase "Select Team Members" as UC2
+
+    usecase "Check Member Eligibility" as UC3
+
+    usecase "Send Team Invitations" as UC4
+
+    usecase "Accept Invitation" as UC5
+
+    usecase "Reject Invitation" as UC6
+
+    usecase "View Invitation Status" as UC7
+
+    usecase "Check Team Readiness" as UC8
+
+    usecase "View Team Details" as UC9
+}
+
+' Student Relationships
+
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Student --> UC9
+
+' Team Leader Relationships
+
+Leader --> UC1
+Leader --> UC2
+Leader --> UC4
+Leader --> UC7
+Leader --> UC8
+Leader --> UC9
+
+' Include Relationships
+
+UC2 ..> UC3 : <<include>>
+UC4 ..> UC2 : <<include>>
+UC8 ..> UC3 : <<include>>
+
+@enduml
