@@ -1,0 +1,53 @@
+
+@startuml
+
+left to right direction
+
+actor Student
+actor "Team Leader" as Leader
+
+Leader --|> Student
+
+rectangle "Student System" {
+
+    usecase "Login" as UC1
+
+    usecase "View Available Exams" as UC2
+
+    usecase "View Exam Details" as UC3
+
+    usecase "Join Team" as UC4
+
+    usecase "Accept / Reject Invitation" as UC5
+
+    usecase "View Team Status" as UC6
+
+    usecase "Book Exam" as UC7
+
+    usecase "View Booking Details" as UC8
+
+    usecase "View Queue Position" as UC9
+
+    usecase "Request Early Entry" as UC10
+
+    usecase "View Published Grades" as UC11
+
+    usecase "View Notifications" as UC12
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Student --> UC8
+Student --> UC9
+Student --> UC10
+Student --> UC11
+Student --> UC12
+
+Leader --> UC7
+
+@enduml
