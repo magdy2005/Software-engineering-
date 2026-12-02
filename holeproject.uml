@@ -1,0 +1,203 @@
+
+@startuml
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor #EAF3F8
+    BorderColor #287A9B
+    ArrowColor #34495E
+}
+skinparam actor {
+    BorderColor #1D526B
+    FontColor #1D526B
+}
+skinparam rectangle {
+    BorderColor #287A9B
+    FontColor #173B52
+}
+
+title Practical Exams Organizer\nComplete Use Case Diagram
+
+
+
+actor Student
+actor "Team Leader" as Leader
+actor Examiner
+actor Doctor
+actor TA
+actor Admin
+
+Leader --|> Student
+Doctor --|> Examiner
+TA --|> Examiner
+
+rectangle "Practical Exams Organizer" {
+
+    package "Authentication" {
+        usecase "Login" as UC_Login
+    }
+
+    package "Academic Data Management" {
+        usecase "Manage Students" as UC_Students
+        usecase "Import Academic Data" as UC_Import
+        usecase "Validate Imported Data" as UC_ValidateData
+        usecase "Approve Imported Records" as UC_ApproveData
+        usecase "Manage Courses" as UC_Courses
+        usecase "Manage Enrollments" as UC_Enrollments
+    }
+
+    package "Exam Management" {
+        usecase "Import Exam Schedule" as UC_ImportSchedule
+        usecase "Create / Edit Exam Sessions" as UC_Sessions
+        usecase "Validate Exam Data" as UC_ValidateExam
+        usecase "Check Scheduling Conflicts" as UC_Conflicts
+        usecase "Review Exam Schedule" as UC_Review
+        usecase "Approve & Publish Schedule" as UC_Publish
+        usecase "View Available Exams" as UC_Available
+        usecase "View Exam Details" as UC_Details
+    }
+
+    package "Team Management" {
+        usecase "Create Team" as UC_CreateTeam
+        usecase "Join Team" as UC_JoinTeam
+        usecase "Select Team Members" as UC_Select
+        usecase "Send Team Invitations" as UC_Invite
+        usecase "Accept / Reject Invitation" as UC_Response
+        usecase "View Team Status" as UC_TeamStatus
+    }
+
+    package "Booking & Queue Management" {
+        usecase "Select Exam Queue" as UC_SelectQueue
+        usecase "View Available Time Slots" as UC_Slots
+        usecase "Book Exam" as UC_Book
+        usecase "Confirm Booking" as UC_Confirm
+        usecase "Validate Eligibility" as UC_Eligibility
+        usecase "Check Queue Capacity" as UC_Capacity
+        usecase "View Queue Position" as UC_Position
+        usecase "Request Early Entry" as UC_Early
+        usecase "Approve / Reject Early Entry" as UC_EarlyDecision
+        usecase "View Booking Details" as UC_BookingDetails
+    }
+
+    package "Live Exam Operations" {
+        usecase "View Assigned Exams" as UC_Assigned
+        usecase "Manage Exam Queue" as UC_ManageQueue
+        usecase "Call Next Student / Team" as UC_Call
+        usecase "Confirm Team Readiness" as UC_Readiness
+        usecase "Start Exam" as UC_Start
+        usecase "Validate Examiner Permission" as UC_Permission
+        usecase "Finish Exam" as UC_Finish
+        usecase "Record Attendance" as UC_Attendance
+        usecase "Emergency Reassignment" as UC_Reassign
+    }
+
+    package "Grades Management" {
+        usecase "Save Grades" as UC_SaveGrades
+        usecase "Review Grades" as UC_ReviewGrades
+        usecase "Publish Grades" as UC_PublishGrades
+        usecase "View Published Grades" as UC_ViewGrades
+    }
+
+    package "Notifications & Audit" {
+        usecase "View Notifications" as UC_Notifications
+        usecase "Receive Notifications" as UC_Receive
+        usecase "View Audit Logs" as UC_Audit
+    }
+}
+
+
+
+Student --> UC_Login
+Student --> UC_Available
+Student --> UC_Details
+Student --> UC_JoinTeam
+Student --> UC_Response
+Student --> UC_TeamStatus
+Student --> UC_Position
+Student --> UC_Early
+Student --> UC_BookingDetails
+Student --> UC_ViewGrades
+Student --> UC_Notifications
+Student --> UC_Receive
+
+
+
+Leader --> UC_CreateTeam
+Leader --> UC_Select
+Leader --> UC_Invite
+Leader --> UC_Book
+
+
+
+Examiner --> UC_Login
+Examiner --> UC_Assigned
+Examiner --> UC_ManageQueue
+Examiner --> UC_Call
+Examiner --> UC_Start
+Examiner --> UC_Finish
+Examiner --> UC_Attendance
+Examiner --> UC_SaveGrades
+Examiner --> UC_EarlyDecision
+Examiner --> UC_Notifications
+Examiner --> UC_Receive
+
+
+
+Admin --> UC_Login
+Admin --> UC_Students
+Admin --> UC_Import
+Admin --> UC_ApproveData
+Admin --> UC_Courses
+Admin --> UC_Enrollments
+Admin --> UC_ImportSchedule
+Admin --> UC_Sessions
+Admin --> UC_Review
+Admin --> UC_Publish
+Admin --> UC_Reassign
+Admin --> UC_ReviewGrades
+Admin --> UC_PublishGrades
+Admin --> UC_Audit
+
+
+
+UC_Import ..> UC_ValidateData : <<include>>
+
+UC_ImportSchedule ..> UC_ValidateExam : <<include>>
+UC_ValidateExam ..> UC_Conflicts : <<include>>
+UC_Publish ..> UC_Review : <<include>>
+
+UC_CreateTeam ..> UC_Select : <<include>>
+UC_Invite ..> UC_Select : <<include>>
+
+UC_Book ..> UC_Eligibility : <<include>>
+UC_Book ..> UC_SelectQueue : <<include>>
+UC_Book ..> UC_Slots : <<include>>
+UC_Confirm ..> UC_Capacity : <<include>>
+UC_Confirm ..> UC_Eligibility : <<include>>
+
+UC_Start ..> UC_Permission : <<include>>
+UC_Finish ..> UC_Permission : <<include>>
+
+UC_PublishGrades ..> UC_ReviewGrades : <<include>>
+
+
+
+UC_Early ..> UC_Position : <<extend>>
+UC_Readiness ..> UC_Call : <<extend>>
+UC_Reassign ..> UC_ManageQueue : <<extend>>
+
+note bottom of UC_PublishGrades
+Grade review and publishing permissions
+depend on the final approved policy.
+end note
+
+note bottom of UC_Early
+Optional feature; MVP inclusion
+is not yet confirmed.
+end note
+
+@enduml
