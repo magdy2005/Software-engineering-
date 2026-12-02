@@ -1,0 +1,109 @@
+
+@startuml
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam usecase {
+    BackgroundColor #EAF3F8
+    BorderColor #287A9B
+}
+
+title Admin Use Case Diagram
+
+actor Admin
+
+rectangle "Practical Exams Organizer" {
+
+    package "Authentication" {
+        usecase "Login" as UC1
+    }
+
+    package "Academic Data Management" {
+
+        usecase "Manage Students" as UC2
+
+        usecase "Add Student Manually" as UC3
+
+        usecase "Manage Departments" as UC4
+
+        usecase "Manage Academic Groups" as UC5
+
+        usecase "Manage Courses" as UC6
+
+        usecase "Manage Course Offerings" as UC7
+
+        usecase "Manage Enrollments" as UC8
+    }
+
+    package "Data Import Management" {
+
+        usecase "Import Academic Data" as UC9
+
+        usecase "Validate Imported Data" as UC10
+
+        usecase "Approve Imported Records" as UC11
+
+        usecase "Track Import Batch" as UC12
+    }
+
+    package "Exam Management" {
+
+        usecase "Import Exam Schedule" as UC13
+
+        usecase "Create / Edit Exam Sessions" as UC14
+
+        usecase "Validate Exam Data" as UC15
+
+        usecase "Check Scheduling Conflicts" as UC16
+
+        usecase "Review Exam Schedule" as UC17
+
+        usecase "Approve & Publish Schedule" as UC18
+    }
+
+    package "User Management" {
+
+        usecase "Manage User Accounts" as UC19
+    }
+}
+
+' Admin Relationships
+
+Admin --> UC1
+
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+
+Admin --> UC9
+Admin --> UC11
+Admin --> UC12
+
+Admin --> UC13
+Admin --> UC14
+Admin --> UC17
+Admin --> UC18
+
+Admin --> UC19
+
+' Include Relationships
+
+UC9 ..> UC10 : <<include>>
+
+UC13 ..> UC15 : <<include>>
+
+UC14 ..> UC15 : <<include>>
+
+UC15 ..> UC16 : <<include>>
+
+UC18 ..> UC17 : <<include>>
+
+@enduml
